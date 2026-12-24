@@ -15,7 +15,7 @@ python3 "${CLAUDE_SKILL_DIR}/tools/tokens.py" --since 2026-12-01 --until 2026-12
 
 Use no date flags for the default window. Quote literal paths and validated ISO timestamps; never interpolate arbitrary user or transcript text into a shell command. Respect tool permissions; no automatic permission grants.
 
-Summarize total raw and weighted tokens, request count, category percentages (coding, review, QA, checks, rest), weighted main/subagent split and model breakdown. For rest, show the available subtype breakdown. Sum only the five top-level activity buckets; underscore-prefixed breakdowns overlap. Show dates, coverage diagnostics, and uncertainty. Zero usage is not proof that no work occurred.
+Return the script's default Markdown table as-is, followed by its period and coverage notes. Keep the exact order and labels: Coding; Verification (QA, PR review, Investigation, Automated checks, Linear / Slack / Sentry / Figma lookups); Rest (Replies with no tool calls, Tooling/memory/artifacts, PR and git admin). Percentages use all cost-weighted tokens as the denominator. Do not add a second breakdown or reclassify requests. Only if the user explicitly requests deeper metrics, run with --json and summarize the relevant aggregate fields; underscore-prefixed breakdowns overlap. Zero usage is not proof that no work occurred.
 
 Weighted tokens use fixed relative coefficients (input 1, 5-minute cache write 1.25, 1-hour write 2, cache read 0.1, output 5). They are a normalized proxy, not dollars, actual billing, plan quota, or proof of model quality. Classification is heuristic; no inference that tasks were completed correctly.
 

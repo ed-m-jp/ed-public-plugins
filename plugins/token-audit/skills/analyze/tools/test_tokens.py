@@ -4,7 +4,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from tokens import analyze, instant, usage_values
+from tokens import analyze, format_report, instant, usage_values
 
 
 class TokenTests(unittest.TestCase):
@@ -49,6 +49,29 @@ class TokenTests(unittest.TestCase):
     def test_empty(self):
         with tempfile.TemporaryDirectory() as d:
             self.assertEqual(analyze(Path(d), instant('2026-12-04'), instant('2026-12-05'))['nsess'], 0)
+
+
+    def test_report_hierarchy(self):
+        result = {'since': 'start', 'until_exclusive': 'end', 'diagnostics': {},
+                  'totals': {'coding': {'wt': 24}, 'qa': {'wt': 29},
+                             'review': {'wt': 18}, 'checks': {'wt': 9},
+                             'rest': {'wt': 20}, '_restsub': {
+                                 'investigation': 12, 'linear_slack_sentry': 1,
+                                 'unclassified': 5, 'tooling_memory_artifacts': 1.7,
+                                 'pr_git_admin': .3},
+                             '_main': {'coding': 24}, '_sub': {'qa': 29}}}
+        report = format_report(result)
+        self.assertIn('| **Coding** | 24% |', report)
+        self.assertIn('| **Verification** | 69% |', report)
+        self.assertIn('| **Rest** | 7% |', report)
+        self.assertIn('| - PR and git admin (PR text, commits, pushes) | 0.3% |', report)
+        self.assertEqual(sum(line.startswith('|') for line in report.splitlines()), 13)
+
+    def test_empty_report(self):
+        report = format_report({'since': 'start', 'until_exclusive': 'end',
+                                'diagnostics': {}, 'totals': {}})
+        self.assertIn('| **Coding** | N/A |', report)
+        self.assertIn('No weighted usage found', report)
 
 
 if __name__ == '__main__':

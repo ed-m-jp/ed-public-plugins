@@ -19,7 +19,7 @@ If already registered, update the marketplace instead of adding it again. Reload
 /token-audit:analyze 2026-12-01 to 2026-12-08
 ```
 
-Default: last seven days, all projects under `$CLAUDE_CONFIG_DIR/projects` or `~/.claude/projects`. Specify an authorized narrower directory if desired. Time bounds are inclusive start/exclusive end; date-only means UTC midnight. A report returns aggregate counts only, not prompt text, titles, session IDs or paths.
+Default: last seven days, all projects under `$CLAUDE_CONFIG_DIR/projects` or `~/.claude/projects`. Specify an authorized narrower directory if desired. Time bounds are inclusive start/exclusive end; date-only means UTC midnight. The default report is a two-column Markdown table: Category and Share of cost-weighted tokens. Coding, Verification and Rest are the three disjoint parent rows. Verification includes QA, PR review, investigation, automated checks and external lookups; Rest includes replies without tools, tooling/memory/artifacts and PR/git admin. Child percentages use the same overall denominator. Use --json for detailed aggregate counts and model/main/subagent breakdowns. Neither format emits prompt text, titles, session IDs or paths.
 
 Standalone from repository root:
 

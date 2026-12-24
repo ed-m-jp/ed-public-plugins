@@ -253,11 +253,56 @@ def analyze(root, since, until):
             'diagnostics': dict(diagnostics)}
 
 
+
+def format_report(result):
+    """Render the requested hierarchy without double-counting rest subtypes."""
+    totals = result['totals']
+    rest = totals.get('_restsub', {})
+    activity = {k: totals.get(k, {}).get('wt', 0) for k in
+                ('coding', 'review', 'qa', 'checks', 'rest')}
+    denominator = sum(activity.values())
+    lookup = rest.get('linear_slack_sentry', 0)
+    investigation = rest.get('investigation', 0)
+    verification = sum(activity[k] for k in ('qa', 'review', 'checks')) + investigation + lookup
+    rows = [
+        ('**Coding**', activity['coding']),
+        ('**Verification**', verification),
+        ('- QA', activity['qa']),
+        ('- PR review', activity['review']),
+        ('- Investigation (reading code, git history, DB queries, greps)', investigation),
+        ('- Automated checks (tests, lint, static analysis)', activity['checks']),
+        ('- Linear / Slack / Sentry / Figma lookups', lookup),
+        ('**Rest**', activity['rest'] - investigation - lookup),
+        ('- Replies with no tool calls (answers, plans, summaries)', rest.get('unclassified', 0)),
+        ('- Tooling, memory and artifacts work', rest.get('tooling_memory_artifacts', 0)),
+        ('- PR and git admin (PR text, commits, pushes)', rest.get('pr_git_admin', 0)),
+    ]
+    def percent(value):
+        if not denominator:
+            return 'N/A'
+        pct = 100 * value / denominator
+        return f'{pct:.1f}'.rstrip('0').rstrip('.') + '%'
+    lines = ['| Category | Share of cost-weighted tokens |',
+             '| --- | ---: |']
+    lines.extend(f'| {label} | {percent(value)} |' for label, value in rows)
+    lines += ['', f"Period: {result['since']} to {result['until_exclusive']} (exclusive).",
+              'Heuristic classification; percentages may differ slightly when summed due to rounding.',
+              'Fixed relative token weights, not actual billing.']
+    if not denominator:
+        lines.append('No weighted usage found in this range.')
+    skipped = {k: v for k, v in result['diagnostics'].items()
+               if k not in ('files_read', 'duplicate_requests') and v}
+    if skipped:
+        lines.append('Coverage warnings: ' + ', '.join(f'{k}: {v}' for k, v in sorted(skipped.items())))
+    return '\n'.join(lines)
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--root', type=Path, default=Path(os.environ.get('CLAUDE_CONFIG_DIR') or '~/.claude').expanduser() / 'projects')
     p.add_argument('--since', help='Inclusive ISO date/time (UTC if no timezone); defaults to seven days ago')
     p.add_argument('--until', help='Exclusive ISO date/time; defaults to now')
+    p.add_argument('--json', action='store_true', help='Return detailed aggregate JSON instead of the summary table')
     a = p.parse_args()
     try:
         until = instant(a.until) if a.until else dt.datetime.now(dt.timezone.utc)
@@ -267,7 +312,8 @@ def main():
     root = a.root.expanduser().resolve()
     if not root.is_dir() or since >= until:
         p.error('missing transcript directory or invalid date range')
-    print(json.dumps(analyze(root, since, until), indent=2, sort_keys=True))
+    result = analyze(root, since, until)
+    print(json.dumps(result, indent=2, sort_keys=True) if a.json else format_report(result))
 
 
 if __name__ == '__main__':
