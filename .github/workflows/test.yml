@@ -1,5 +1,5 @@
 name: Tests
-on: [push, pull_request]
+on: [push, pull_request, workflow_dispatch]
 permissions:
   contents: read
 jobs:
@@ -10,9 +10,13 @@ jobs:
       matrix:
         node: [22, 24]
     steps:
+      # This repository uses SHA-256 object IDs; checkout must initialize accordingly.
       - uses: actions/checkout@v4
+        env:
+          GIT_DEFAULT_HASH: sha256
         with:
           ref: ${{ github.ref }}
+          persist-credentials: false
       - name: Verify tested revision
         env:
           EXPECTED_SHA: ${{ github.sha }}
@@ -34,9 +38,13 @@ jobs:
       matrix:
         python: ['3.10', '3.12']
     steps:
+      # This repository uses SHA-256 object IDs; checkout must initialize accordingly.
       - uses: actions/checkout@v4
+        env:
+          GIT_DEFAULT_HASH: sha256
         with:
           ref: ${{ github.ref }}
+          persist-credentials: false
       - name: Verify tested revision
         env:
           EXPECTED_SHA: ${{ github.sha }}
