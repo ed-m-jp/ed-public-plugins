@@ -1,11 +1,18 @@
 {
   "name": "figma-read-marketplace",
-  "owner": { "name": "ed-m-jp" },
+  "owner": {
+    "name": "ed-m-jp"
+  },
   "plugins": [
     {
       "name": "figma-read",
-      "source": "./",
+      "source": "./plugins/figma-read",
       "description": "Read Figma designs through a lightweight REST API CLI."
+    },
+    {
+      "name": "token-audit",
+      "source": "./plugins/token-audit",
+      "description": "Read-only Claude Code token usage analysis by activity and model."
     }
   ]
 }

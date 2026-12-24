@@ -1,0 +1,8 @@
+{
+  "name": "token-audit",
+  "version": "0.1.0",
+  "description": "Local, aggregate-only Claude Code token usage analysis.",
+  "author": {
+    "name": "ed-m-jp"
+  }
+}
