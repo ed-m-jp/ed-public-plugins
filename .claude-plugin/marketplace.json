@@ -1,0 +1,11 @@
+{
+  "name": "figma-read-marketplace",
+  "owner": { "name": "ed-m-jp" },
+  "plugins": [
+    {
+      "name": "figma-read",
+      "source": "./",
+      "description": "Read Figma designs through a lightweight REST API CLI."
+    }
+  ]
+}
