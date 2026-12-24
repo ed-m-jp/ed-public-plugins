@@ -16,11 +16,11 @@ No runtime npm dependencies, no background service, and no Figma writes. Figma A
 Run the following in your terminal:
 
 ```bash
-claude plugin marketplace add ed-m-jp/figma-read
+claude plugin marketplace add ed-m-jp/ed-public-plugins
 claude plugin install figma-read@figma-read-marketplace --scope user
 ```
 
-Restart Claude Code or use `/reload-plugins`. The user scope makes the plugin available across your projects. For a local checkout, replace `ed-m-jp/figma-read` with the absolute path to this repository.
+Restart Claude Code or use `/reload-plugins`. The user scope makes the plugin available across your projects. For a local checkout, replace `ed-m-jp/ed-public-plugins` with the absolute path to this repository.
 
 ### Configure your Figma token (once per user)
 
@@ -28,8 +28,8 @@ Restart Claude Code or use `/reload-plugins`. The user scope makes the plugin av
 2. In your own terminal, clone the repository and run the login command. If you already have a checkout, use it instead.
 
    ```bash
-   git clone https://github.com/ed-m-jp/figma-read.git
-   cd figma-read
+   git clone https://github.com/ed-m-jp/ed-public-plugins.git
+   cd ed-public-plugins
    node plugins/figma-read/skills/figma-read/tools/figma.mjs login
    ```
 
