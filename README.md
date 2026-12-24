@@ -1,4 +1,4 @@
-# ED Shared Plugins
+# ED Public Plugins
 
 A collection of independent Claude Code plugins. Install only the ones you need.
 
@@ -10,12 +10,17 @@ A collection of independent Claude Code plugins. Install only the ones you need.
 ## Install
 
 ```bash
-claude plugin marketplace add ed-m-jp/figma-read
+claude plugin marketplace add ed-m-jp/ed-public-plugins
 claude plugin install figma-read@figma-read-marketplace --scope user
 claude plugin install token-audit@figma-read-marketplace --scope user
 ```
 
-Install either plugin independently. Existing users can run `claude plugin marketplace update figma-read-marketplace` and update their installed plugins. The original marketplace identifier is intentionally retained for compatibility. Restart Claude Code or use `/reload-plugins`.
+Install either plugin independently. Existing users can run `claude plugin marketplace update figma-read-marketplace` and update their installed plugins. The GitHub repository is now `ed-m-jp/ed-public-plugins`; its existing marketplace identifier, `figma-read-marketplace`, is intentionally unchanged so installed plugin IDs remain stable. If you have a local Git checkout from before the rename, update its remote from the repository root:
+
+```bash
+git remote set-url origin https://github.com/ed-m-jp/ed-public-plugins.git
+```
+Restart Claude Code or use `/reload-plugins`.
 
 ## Development
 

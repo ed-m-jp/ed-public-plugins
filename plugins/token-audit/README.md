@@ -5,7 +5,7 @@ Read-only Python 3.10+ analyzer derived from the original tokens4.py classificat
 ## Install
 
 ```bash
-claude plugin marketplace add ed-m-jp/figma-read
+claude plugin marketplace add ed-m-jp/ed-public-plugins
 claude plugin install token-audit@figma-read-marketplace --scope user
 ```
 
