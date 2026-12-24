@@ -1,0 +1,14 @@
+{
+  "name": "figma-read",
+  "version": "0.1.1",
+  "description": "Read Figma designs, specs and assets through the REST API without an MCP server.",
+  "author": {
+    "name": "ed-m-jp"
+  },
+  "keywords": [
+    "figma",
+    "design",
+    "read-only",
+    "cli"
+  ]
+}
