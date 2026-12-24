@@ -6,10 +6,10 @@ Read-only Python 3.10+ analyzer derived from the original tokens4.py classificat
 
 ```bash
 claude plugin marketplace add ed-m-jp/ed-public-plugins
-claude plugin install token-audit@figma-read-marketplace --scope user
+claude plugin install token-audit@ed-public-plugins --scope user
 ```
 
-If already registered, update the marketplace instead of adding it again. Reload plugins or restart Claude Code.
+If already registered, update the marketplace instead of adding it again. If you installed from the former marketplace, follow the [migration instructions](../../README.md#migrating-from-the-old-marketplace). Reload plugins or restart Claude Code.
 
 ## Use
 

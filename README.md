@@ -11,16 +11,32 @@ A collection of independent Claude Code plugins. Install only the ones you need.
 
 ```bash
 claude plugin marketplace add ed-m-jp/ed-public-plugins
-claude plugin install figma-read@figma-read-marketplace --scope user
-claude plugin install token-audit@figma-read-marketplace --scope user
+claude plugin install figma-read@ed-public-plugins --scope user
+claude plugin install token-audit@ed-public-plugins --scope user
 ```
 
-Install either plugin independently. Existing users can run `claude plugin marketplace update figma-read-marketplace` and update their installed plugins. The GitHub repository is now `ed-m-jp/ed-public-plugins`; its existing marketplace identifier, `figma-read-marketplace`, is intentionally unchanged so installed plugin IDs remain stable. If you have a local Git checkout from before the rename, update its remote from the repository root:
+Install either plugin independently. To update, run `claude plugin marketplace update ed-public-plugins` and update your installed plugins. Restart Claude Code or use `/reload-plugins`.
+
+### Migrating from the old marketplace
+
+If you installed from `figma-read-marketplace`, uninstall the old plugins using their original scope, remove the old marketplace, and register the new one:
+
+```bash
+claude plugin uninstall figma-read@figma-read-marketplace --scope user
+claude plugin uninstall token-audit@figma-read-marketplace --scope user
+claude plugin marketplace remove figma-read-marketplace
+claude plugin marketplace add ed-m-jp/ed-public-plugins
+claude plugin install figma-read@ed-public-plugins --scope user
+claude plugin install token-audit@ed-public-plugins --scope user
+```
+
+Skip plugins you do not use and adjust the scope if needed. Your saved Figma token is separate and does not need to be recreated. Restart Claude Code or reload plugins and verify installation.
+
+If you have a local Git checkout from before the repository rename, update its remote from the repository root:
 
 ```bash
 git remote set-url origin https://github.com/ed-m-jp/ed-public-plugins.git
 ```
-Restart Claude Code or use `/reload-plugins`.
 
 ## Development
 
