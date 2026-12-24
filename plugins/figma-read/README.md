@@ -17,10 +17,10 @@ Run the following in your terminal:
 
 ```bash
 claude plugin marketplace add ed-m-jp/ed-public-plugins
-claude plugin install figma-read@figma-read-marketplace --scope user
+claude plugin install figma-read@ed-public-plugins --scope user
 ```
 
-Restart Claude Code or use `/reload-plugins`. The user scope makes the plugin available across your projects. For a local checkout, replace `ed-m-jp/ed-public-plugins` with the absolute path to this repository.
+Restart Claude Code or use `/reload-plugins`. If you installed from the former marketplace, follow the [migration instructions](../../README.md#migrating-from-the-old-marketplace). The user scope makes the plugin available across your projects. For a local checkout, replace `ed-m-jp/ed-public-plugins` with the absolute path to this repository.
 
 ### Configure your Figma token (once per user)
 
@@ -99,11 +99,11 @@ npm run figma -- render FILEKEY --ids 12:34 --format png --out ./figma-exports
 ## Update or uninstall
 
 ```bash
-claude plugin marketplace update figma-read-marketplace
-claude plugin update figma-read@figma-read-marketplace
+claude plugin marketplace update ed-public-plugins
+claude plugin update figma-read@ed-public-plugins
 # Restart Claude Code or /reload-plugins after updating.
-claude plugin uninstall figma-read@figma-read-marketplace
-claude plugin marketplace remove figma-read-marketplace
+claude plugin uninstall figma-read@ed-public-plugins
+claude plugin marketplace remove ed-public-plugins
 ```
 
 Uninstalling the plugin does not remove your saved Figma token. Delete it separately and revoke it in Figma if desired.
